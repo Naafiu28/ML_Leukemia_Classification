@@ -1,0 +1,58 @@
+{
+  "data_source": "SYNTHETIC_GOLUB_BENCHMARK (supports real Golub CSV via load_golub_csv)",
+  "n_train": 38,
+  "n_test": 34,
+  "n_genes_total": 500,
+  "k_selected": 30,
+  "best_model": "LogReg",
+  "models": {
+    "LogReg": {
+      "cv_f1_mean": 1.0,
+      "test_accuracy": 1.0,
+      "test_f1": 1.0,
+      "test_roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "LinearSVM": {
+      "cv_f1_mean": 1.0,
+      "test_accuracy": 1.0,
+      "test_f1": 1.0,
+      "test_roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "RandomForest": {
+      "cv_f1_mean": 0.9333,
+      "test_accuracy": 1.0,
+      "test_f1": 1.0,
+      "test_roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ]
+    }
+  }
+}
