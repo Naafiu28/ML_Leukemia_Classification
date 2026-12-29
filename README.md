@@ -9,6 +9,10 @@
   <img src="assets/badges/license.svg" alt="MIT License" />
 </p>
 
+<p align="center">
+  <a href="https://naafiu28.github.io/ML_Leukemia_Classification/"><strong>Live Report (GitHub Pages) ↗</strong></a>
+</p>
+
 ## Overview
 
 **`ML_Leukemia_Classification`** is a clean, **leak-free bioinformatics ML pipeline** for **ALL (Acute Lymphoblastic Leukemia) vs AML (Acute Myeloid Leukemia)** gene-expression classification — inspired by the workflow of [malifdev/machine-learning-leukemia-project](https://github.com/malifdev/machine-learning-leukemia-project) and refactored so all scaling and feature selection (`SelectKBest` ANOVA-F) happen strictly **inside** `scikit-learn` `Pipeline` objects.
