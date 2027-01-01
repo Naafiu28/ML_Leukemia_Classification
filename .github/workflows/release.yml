@@ -1,0 +1,23 @@
+name: Release
+
+# A new version in pyproject.toml is released as soon as it reaches main. Releases that exist are left alone.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml", "pyproject.toml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          if gh release view "v$version" > /dev/null 2>&1; then echo "v$version is out already"; exit 0; fi
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Leukemia Classification $version" --notes-file docs/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

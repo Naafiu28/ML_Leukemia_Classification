@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 coin flips, predicted: how a leukemia test can fool you</title>
+<meta name="description" content="A model that tells two leukemias apart can score 100% on coin flips if its genes are picked too early. Flip the coins yourself, see why, and test it honestly.">
+<meta name="theme-color" content="#a895e0">
+<link rel="canonical" href="https://naafiu28.github.io/ML_Leukemia_Classification/">
+<meta property="og:title" content="38 coin flips, predicted with 100% accuracy">
+<meta property="og:description" content="How a leukemia test can fool you, and how to test it honestly. Flip the coins yourself.">
+<meta property="og:image" content="https://naafiu28.github.io/ML_Leukemia_Classification/img/share.png">
+<meta property="og:url" content="https://naafiu28.github.io/ML_Leukemia_Classification/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#flip">Skip to the coins</a>
+<div class="tube">
+
+<header class="cap">
+  <a href="#top" class="name">Leukemia Classification</a>
+  <nav aria-label="This page">
+    <a href="#why">Why it happens</a>
+    <a href="#truth">The honest way</a>
+    <a href="#real">Real patients</a>
+    <a href="https://github.com/Naafiu28/ML_Leukemia_Classification">Code</a>
+  </nav>
+</header>
+
+<main>
+<section class="plasma" id="top">
+  <h1>38 coin flips, predicted with <span class="rate">100%</span> accuracy</h1>
+  <div class="side">
+    <p class="story"></p>
+    <fieldset class="ways">
+      <legend>The model may pick its 30 genes from</legend>
+      <label><input type="radio" name="way" value="peek" checked> <span>all 38 patients</span></label>
+      <label><input type="radio" name="way" value="honest"> <span>only the ones it isn’t tested on</span></label>
+    </fieldset>
+    <p class="do"><button type="button" id="flip">Flip the coins again</button></p>
+    <div class="turns" role="group" aria-label="Hidden group" hidden></div>
+  </div>
+  <div class="bench">
+    <canvas role="img"></canvas>
+    <p class="tip" hidden></p>
+  </div>
+  <p class="legend"><span>Each tube is a patient, each row below it a gene.</span> <span class="scale"><i></i> low to high</span> <span><b>×</b> predicted wrong</span></p>
+  <p class="unseen" role="status"></p>
+</section>
+
+<section class="buffy" id="why">
+  <div>
+    <h2>With enough genes, some will fit anything</h2>
+    <p>The chip of 1999 measured 7,129 genes. Fill it with random numbers, and about 350 of them will still look different between any two groups of patients, at the usual level of 5%.</p>
+    <p>Pick the best 30 while every patient is in view, and you have picked the lucky ones. Hiding some of the patients after that is too late. They have already helped to choose.</p>
+    <p>Ambroise and McLachlan <a href="https://doi.org/10.1073/pnas.102102699">showed this in 2002</a> with two published cancer studies, one of them about leukemia. Simon and others <a href="https://doi.org/10.1093/jnci/95.1.14">followed in 2003</a> with simulated patients.</p>
+  </div>
+  <figure class="coins">
+    <figcaption>200 rounds of 38 coin flips, and how many the model got right</figcaption>
+    <div class="strips"></div>
+  </figure>
+</section>
+
+<section class="cells">
+  <div class="truth" id="truth">
+    <div>
+      <h2>The honest way follows the truth</h2>
+      <p>Now 40 of the 7,129 genes really differ between the two leukemias. Testing the early way claims nearly the same whether they differ a lot or not at all. Testing the honest way stays close to what the model can do for new patients, and a little below.</p>
+      <fieldset class="sizes"><legend>Patients in the study</legend></fieldset>
+      <p class="reading" aria-live="polite"></p>
+    </div>
+    <figure class="lines">
+      <figcaption>Accuracy, by how much the 40 genes really differ</figcaption>
+      <div class="plot"></div>
+      <p class="key"><span><i class="peek"></i>genes picked first</span> <span><i class="honest"></i>genes picked inside the test</span> <span><i class="real"></i>true accuracy for new patients</span></p>
+    </figure>
+  </div>
+
+  <div class="kinds">
+    <h2>A better model doesn’t help</h2>
+    <p>The same mistake fools all of them. These are averages over 100 studies with 38 patients, in which 40 genes differ by three quarters of a standard deviation.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">Claims, genes picked first</th><th scope="col">Claims, genes picked inside</th><th scope="col">True for new patients</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="patients" id="real">
+    <div>
+      <h2>Bring the real patients</h2>
+      <p>Golub and others measured 72 people with acute leukemia in 1999. Their data isn’t part of this page. If you have the three files, in the form they have <a href="https://www.kaggle.com/datasets/crawford/gene-expression">on Kaggle</a>, pick them here. They are read on your device and go nowhere else.</p>
+      <p>The page learns from the first 38 patients the way the paper did, with 50 genes that vote, and then meets the other 34.</p>
+      <label class="pick"><input type="file" accept=".csv,text/csv" multiple> <span>Choose the three files</span></label>
+      <p class="note" aria-live="polite">So far this has only been tried with made-up files in the same form.</p>
+    </div>
+    <div class="met" hidden></div>
+  </div>
+
+  <div class="own">
+    <div>
+      <h2>Run it yourself</h2>
+      <pre><code>git clone https://github.com/Naafiu28/ML_Leukemia_Classification
+cd ML_Leukemia_Classification
+pip install -r requirements.txt
+python -m leukemia coins
+python -m leukemia golub FOLDER</code></pre>
+      <p>The <a href="https://github.com/Naafiu28/ML_Leukemia_Classification#readme">readme</a> explains the rest.</p>
+    </div>
+    <div>
+      <h2>What this is not</h2>
+      <p>It is not a diagnosis. The patients on this page are random numbers, and a real leukemia is found by doctors with a microscope, markers on the cells, and tests of their chromosomes and genes.</p>
+      <p>By MD. Mostafizur Rahman Naafiu. The idea of repeating Golub’s study comes from <a href="https://github.com/malifdev/machine-learning-leukemia-project">malifdev’s project</a>. MIT licence.</p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+</body>
+</html>
