@@ -121,3 +121,29 @@ def test_problems_are_explained(tmp_path, capsys):
     (tmp_path / "data_set_ALL_AML_train.csv").write_text("a,b\n1,2\n")
     assert main(["golub", str(tmp_path)]) == 1
     assert "doesn't look like the file from 1999" in capsys.readouterr().err
+
+
+def test_the_readme_quotes_the_measured_numbers():
+    """Both README tables have to come from web/results.json.
+
+    Every figure here is an average over simulated studies, so re-running them
+    moves the numbers slightly. Without this, the README would keep the old
+    ones and nobody would notice.
+    """
+    import json
+    from pathlib import Path
+    from statistics import mean
+
+    root = Path(__file__).resolve().parent.parent
+    report = json.loads((root / "web" / "results.json").read_text(encoding="utf-8"))
+    readme = (root / "README.md").read_text(encoding="utf-8")
+
+    coins = report["coins"]
+    rounds = len(coins["peek"])
+    assert f"over {rounds} rounds" in readme, f"the README does not say {rounds} rounds"
+    assert f"| Genes picked first, from everybody | {mean(coins['peek']) * 100:.1f}% |" in readme
+    assert f"| Genes picked again inside each part of the test | {mean(coins['honest']) * 100:.0f}% |" in readme
+
+    for name, s in report["classifiers"]["planted"].items():
+        row = f"| {name} | {s['peek'] * 100:.0f}% | {s['honest'] * 100:.0f}% | {s['truth'] * 100:.0f}% |"
+        assert row in readme, f"the README no longer matches the report:\n  expected {row}"
